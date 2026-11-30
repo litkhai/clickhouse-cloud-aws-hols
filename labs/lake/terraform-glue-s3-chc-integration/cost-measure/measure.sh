@@ -4,9 +4,13 @@
 # CH_HOST / CH_USER / CH_PASSWORD for a ClickHouse Cloud service (v26.2+, aws_role_arn) in the same
 # region; `terraform apply` done in this folder.
 #
-#   ./measure.sh tables [n]   Athena CTAS: n Iceberg tables (t01 200,000 rows, the rest 100), registered in Glue
+#   ./measure.sh tables [n]   Athena CTAS: n Iceberg tables (t01 200,000 rows, the rest 100), registered in Glue;
+#                             PART=1 also writes tp: 200,000 rows partitioned by grp (97 partitions)
 #   ./measure.sh ch           the ClickHouse queries, each marked (log_comment glue71-*) and timed -> out/marks.tsv
-#   ./measure.sh s3           S3 requests per marked query from system.query_log ProfileEvents -> out/s3.tsv
+#   ./measure.sh location     metadata_location of t02, for the second apply (listing_metadata_location)
+#   ./measure.sh ch2          2026-11-30 run: cache re-check, query cache, DESCRIBE, a partitioned scan, and
+#                             listing a larger catalog (glue71b-*) -> out/marks.tsv
+#   ./measure.sh s3           S3 requests per marked query (PREFIX, default glue71) from system.query_log ProfileEvents -> out/s3.tsv
 #   ./measure.sh trail        Glue calls in CloudTrail (management events) per mark -> out/trail.json
 #                             (CloudTrail takes up to ~15 min to show events; run it after that)
 #
@@ -39,28 +43,36 @@ ch() {   # ch <log_comment> <sql>
         --log_comment="$1" --format TSV --query "$2"
 }
 
+mark() {   # mark <name> <sql>: one marked query, its start/end and the replica that ran it
+    local s e r
+    s=$(utc)
+    # a failed query is recorded, not fatal: Cloud may replace a replica mid-run
+    case $1 in *-show-*) r="$(ch "$1" "$2" | wc -l | tr -d ' ') lines" || r="ERROR" ;; *) r=$(ch "$1" "$2" | tr '\t\n' '  ') || r="ERROR" ;; esac
+    e=$(utc)
+    printf '%s\t%s\t%s\t%s\n' "$1" "$s" "$e" "$r" | tee -a out/marks.tsv
+    sleep "${GAP:-6}"
+}
+
 case ${1:-} in
 tables)
     n=${2:-40}; b=$(tf bucket); echo "tables start $(utc)" | tee out/tables.log
-    for i in $(seq -w 1 "$n"); do
+    for i in $(seq -f %02g 1 "$n"); do
         # Athena's sequence() stops at 10,000 entries: rows = 200 x 1,000 for t01, 1 x 100 for the rest
         hi=0; per=100; [ "$i" = 01 ] && { hi=199; per=1000; }
         athena "CREATE TABLE t$i WITH (table_type = 'ICEBERG', location = 's3://$b/iceberg/t$i/', is_external = false) AS SELECT CAST(a * $per + b AS bigint) AS id, CAST((a * $per + b) % 97 AS integer) AS grp, concat('row-', CAST(a * $per + b AS varchar)) AS label FROM UNNEST(sequence(0, $hi)) AS u(a) CROSS JOIN UNNEST(sequence(1, $per)) AS v(b)"
         echo "t$i $(( (hi + 1) * per )) rows $(utc)" | tee -a out/tables.log
     done
+    if [ "${PART:-0}" = 1 ]; then
+        athena "CREATE TABLE tp WITH (table_type = 'ICEBERG', location = 's3://$b/iceberg/tp/', is_external = false, partitioning = ARRAY['grp']) AS SELECT CAST(a * 1000 + b AS bigint) AS id, CAST((a * 1000 + b) % 97 AS integer) AS grp, concat('row-', CAST(a * 1000 + b AS varchar)) AS label FROM UNNEST(sequence(0, 199)) AS u(a) CROSS JOIN UNNEST(sequence(1, 1000)) AS v(b)"
+        echo "tp 200000 rows, 97 partitions $(utc)" | tee -a out/tables.log
+    fi
     echo "tables end $(utc)" | tee -a out/tables.log
+    ;;
+location)
+    aws glue get-table --database-name "$(tf glue_database)" --name t02 --query 'Table.Parameters.metadata_location' --output text
     ;;
 ch)
     db=$(tf glue_database); role=$(tf chc_role_arn); : > out/marks.tsv; utc > out/ch.start
-    mark() {   # mark <name> <sql>: one marked query, its start/end and the replica that ran it
-        local s e r
-        s=$(utc)
-        # a failed query is recorded, not fatal: Cloud may replace a replica mid-run
-        case $1 in *-show-*) r="$(ch "$1" "$2" | wc -l | tr -d ' ') lines" || r="ERROR" ;; *) r=$(ch "$1" "$2" | tr '\t\n' '  ') || r="ERROR" ;; esac
-        e=$(utc)
-        printf '%s\t%s\t%s\t%s\n' "$1" "$s" "$e" "$r" | tee -a out/marks.tsv
-        sleep "${GAP:-6}"
-    }
     # a new catalog name per run (no DROP): Cloud waits for every replica on database DDL, and a
     # replaced pod can stay registered for a while; distributed_ddl_output_mode=none returns at once
     cat=${CAT:-glue71_$(date -u +%H%M)}; echo "catalog $cat" | tee -a out/ch.start
@@ -74,15 +86,41 @@ ch)
     mark glue71-m2-systables-all "SELECT count(), hostName() FROM system.tables"
     echo "ch done $(utc)"
     ;;
+ch2)
+    db=$(tf glue_database); role=$(tf chc_role_arn); : > out/marks.tsv; utc > out/ch.start
+    cat=${CAT:-glue71b_$(date -u +%H%M)}; echo "catalog $cat ${CAT_SETTINGS:-}" | tee -a out/ch.start
+    t="$cat.\`$db.t01\`"
+    # CAT_SETTINGS adds catalog settings, e.g. storage_endpoint = 'https://s3.ap-northeast-2.amazonaws.com':
+    # without it, reads from a new bucket failed with AuthorizationHeaderMalformed (region 'us-east-1') on 2026-11-30
+    mark glue71b-m0-create "CREATE DATABASE $cat ENGINE = DataLakeCatalog SETTINGS catalog_type = 'glue', region = '$REGION', aws_role_arn = '$role'${CAT_SETTINGS:+, $CAT_SETTINGS}"
+    # 1. cache, re-checked on this version; the join that failed twice on 2026-11-07
+    for i in 1 2 3 4 5; do mark "glue71b-m1-repeat-$i" "SELECT count(), hostName() FROM $t"; done
+    for i in 1 2; do mark "glue71b-m1-join3-$i" "SELECT count(), hostName() FROM $t AS a JOIN $cat.\`$db.t02\` AS b ON a.id = b.id JOIN $cat.\`$db.t03\` AS c ON a.id = c.id"; done
+    # 3. the query cache (per replica): does a hit skip GetTable?
+    for i in 1 2 3 4; do mark "glue71b-m3-qcache-$i" "SELECT count() FROM $t SETTINGS use_query_cache = 1"; done
+    # 4. schema look-ups
+    mark glue71b-m4-describe "DESCRIBE TABLE $t"
+    mark glue71b-m4-showcreate "SHOW CREATE TABLE $t"
+    mark glue71b-m4-exists "EXISTS TABLE $t"
+    # 5. a query that reads data files: full scan and one partition of tp
+    for i in 1 2; do mark "glue71b-m5-scan-$i" "SELECT sum(id), count(), hostName() FROM $cat.\`$db.tp\`"; done
+    for i in 1 2; do mark "glue71b-m5-pruned-$i" "SELECT sum(id), count(), hostName() FROM $cat.\`$db.tp\` WHERE grp = 5"; done
+    # 2. listing a catalog larger than one GetTables page, across many Glue databases
+    for i in 1 2; do mark "glue71b-m2-show-$i" "SHOW TABLES FROM $cat"; done
+    mark glue71b-m2-systables "SELECT count(), hostName() FROM system.tables WHERE database = '$cat'"
+    mark glue71b-m2-systables-shown "SELECT count(), hostName() FROM system.tables WHERE database = '$cat' SETTINGS show_data_lake_catalogs_in_system_tables = 1"
+    mark glue71b-m2-syscolumns-shown "SELECT count(), hostName() FROM system.columns WHERE database = '$cat' SETTINGS show_data_lake_catalogs_in_system_tables = 1"
+    echo "ch2 done $(utc)"
+    ;;
 s3)
     ch glue71-read "SYSTEM FLUSH LOGS" >/dev/null || true
     # query_log is per replica: run this right after `ch`, before Cloud replaces a pod
     clickhouse client --secure --host "$CH_HOST" --user "$CH_USER" --password "$CH_PASSWORD" \
         --skip_unavailable_shards=1 --format TSV --query "SELECT log_comment, hostname(), query_duration_ms, read_rows,
         ProfileEvents['S3GetObject'], ProfileEvents['S3HeadObject'], ProfileEvents['S3ListObjects'],
-        ProfileEvents['ReadBufferFromS3'], ProfileEvents['S3ReadRequestsCount']
+        ProfileEvents['ReadBufferFromS3'], ProfileEvents['S3ReadRequestsCount'], ProfileEvents['QueryCacheHits'], type
       FROM clusterAllReplicas('default', system.query_log)
-      WHERE log_comment LIKE 'glue71-m%' AND type = 'QueryFinish' AND event_date >= today() - 1
+      WHERE log_comment LIKE '${PREFIX:-glue71}-m%' AND type IN ('QueryFinish', 'ExceptionWhileProcessing') AND event_date >= today() - 1
         AND event_time >= parseDateTimeBestEffort('$(head -1 out/ch.start)')
       ORDER BY event_time_microseconds" | tee out/s3.tsv
     ;;
@@ -127,5 +165,5 @@ cleanup)   # drop the per-run catalogs once every replica answers again
         ch glue71-read "DROP DATABASE IF EXISTS $c" && echo "dropped $c"
     done
     ;;
-*) sed -n '2,13p' "$0"; exit 2 ;;
+*) sed -n '2,15p' "$0"; exit 2 ;;
 esac

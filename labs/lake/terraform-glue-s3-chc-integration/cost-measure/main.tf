@@ -105,6 +105,62 @@ resource "aws_iam_role_policy" "chc" {
   })
 }
 
+# Listing-only tables (2026-11-30 run): copies of one Athena-written Iceberg table, registered
+# directly in Glue, to list a catalog larger than one GetTables page and with many Glue databases.
+# Apply once with the defaults, run `./measure.sh tables`, then apply again with
+# listing_metadata_location set to that table's metadata_location (measure.sh prints it).
+variable "listing_tables" {
+  type    = number
+  default = 0
+}
+variable "extra_databases" {
+  type    = number
+  default = 0
+}
+variable "listing_metadata_location" {
+  type    = string
+  default = ""
+}
+
+resource "aws_glue_catalog_database" "extra" {
+  count = var.extra_databases
+  name  = "${local.db}_x${format("%02d", count.index + 1)}"
+}
+
+locals {
+  # main database: listing_tables copies; each extra database: one copy
+  listing = var.listing_metadata_location == "" ? [] : concat(
+    [for i in range(var.listing_tables) : { db = local.db, name = format("l%03d", i + 1) }],
+    [for d in aws_glue_catalog_database.extra : { db = d.name, name = "l001" }]
+  )
+}
+
+resource "aws_glue_catalog_table" "listing" {
+  count         = length(local.listing)
+  database_name = local.listing[count.index].db
+  name          = local.listing[count.index].name
+  table_type    = "EXTERNAL_TABLE"
+  parameters = {
+    table_type        = "ICEBERG"
+    metadata_location = var.listing_metadata_location
+  }
+  storage_descriptor {
+    location = "s3://${aws_s3_bucket.data.bucket}/iceberg/t02/"
+    columns {
+      name = "id"
+      type = "bigint"
+    }
+    columns {
+      name = "grp"
+      type = "int"
+    }
+    columns {
+      name = "label"
+      type = "string"
+    }
+  }
+}
+
 output "bucket" {
   value = aws_s3_bucket.data.bucket
 }
