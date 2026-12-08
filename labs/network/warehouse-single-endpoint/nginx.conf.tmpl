@@ -1,0 +1,34 @@
+# TLS-terminating proxy for one ClickHouse Cloud service. __TARGET__ is the service's own host.
+events {}
+http {
+  server {
+    listen 8443 ssl;
+    server_name __PROXY_NAME__;
+    ssl_certificate     /etc/nginx/proxy.crt;
+    ssl_certificate_key /etc/nginx/proxy.key;
+    location / {
+      proxy_pass https://__TARGET__:8443;
+      proxy_ssl_server_name on;            # send SNI upstream ...
+      proxy_ssl_name __TARGET__;           # ... as the service's own host
+      proxy_set_header Host __TARGET__;
+      proxy_ssl_verify on;
+      proxy_ssl_verify_depth 4;            # default 1 fails on the Cloud certificate chain
+      proxy_ssl_trusted_certificate /etc/ssl/cert.pem;
+      proxy_read_timeout 300s;
+    }
+  }
+}
+stream {
+  server {
+    listen 9440 ssl;                       # native protocol over TLS
+    ssl_certificate     /etc/nginx/proxy.crt;
+    ssl_certificate_key /etc/nginx/proxy.key;
+    proxy_pass __TARGET__:9440;
+    proxy_ssl on;
+    proxy_ssl_server_name on;
+    proxy_ssl_name __TARGET__;
+    proxy_ssl_verify on;
+    proxy_ssl_verify_depth 4;
+    proxy_ssl_trusted_certificate /etc/ssl/cert.pem;
+  }
+}
