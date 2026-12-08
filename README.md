@@ -4,7 +4,7 @@
 
 ## English
 
-Terraform labs that stand up AWS-side infrastructure for ClickHouse Cloud — Confluent Kafka, MinIO and Glue data lakes, and secure S3 access — and a billing lab that reads the Usage Cost API and creates nothing, and Postgres labs on Aurora's embedded DuckDB and pg_clickhouse, and on decrypting KMS-protected values after ClickPipes CDC, a lake lab on Hive ORC tables in S3 served by ClickHouse Cloud next to EMR, a MySQL / MariaDB lab on RDS MariaDB as a ClickPipes CDC source, and a serving lab that compares querying ClickHouse Cloud directly with a cache in front.
+Terraform labs that stand up AWS-side infrastructure for ClickHouse Cloud — Confluent Kafka, MinIO and Glue data lakes, and secure S3 access — and a billing lab that reads the Usage Cost API and creates nothing, and Postgres labs on Aurora's embedded DuckDB and pg_clickhouse, and on decrypting KMS-protected values after ClickPipes CDC, a lake lab on Hive ORC tables in S3 served by ClickHouse Cloud next to EMR, a MySQL / MariaDB lab on RDS MariaDB as a ClickPipes CDC source, a serving lab that compares querying ClickHouse Cloud directly with a cache in front, and a network lab on one address for the services of a warehouse.
 
 > This repository was split out of [litkhai/clickhouse-hols](https://github.com/litkhai/clickhouse-hols) on the `pre-split-2026-10` tag, with history. The last version of these labs in the original repository: https://github.com/litkhai/clickhouse-hols/tree/pre-split-2026-10
 
@@ -61,6 +61,12 @@ These labs are kept, not archived, but most have not been re-run since late 2025
 |-----|----------------|----------|
 | [labs/serving/direct-vs-cache](labs/serving/direct-vs-cache/) | ClickHouse Cloud queried on every request at high QPS vs a cache in front: query cache, pre-aggregated tables, ElastiCache for Valkey and DynamoDB (cache-aside and as the serving store), for ad-hoc aggregation, point lookups and a hot dashboard with live inserts | 2026-11-07 (shared autoscaling service; S1 server stats partial) |
 
+### 🌐 Network (`labs/network/`)
+
+| Lab | What it covers | Last run |
+|-----|----------------|----------|
+| [labs/network/warehouse-single-endpoint](labs/network/warehouse-single-endpoint/) | One address for the read-write and read-only services of a warehouse: endpoints pick the service by TLS SNI, so DNS (Cloud Map, CNAME) or L4 retargeting cannot switch; a TLS-terminating nginx (HTTP 8443 + native 9440) can; stopping and starting the read-only service through the Cloud API | 2026-12-08 (public endpoints; PrivateLink not run) |
+
 ### 🔗 Related repositories
 
 | Repository | What it is |
@@ -90,7 +96,7 @@ After changing a `lab.yaml`, run `python3 tools/labs_json.py` and commit the fil
 
 ## 한국어
 
-ClickHouse Cloud와 연동할 AWS 쪽 인프라를 Terraform으로 구성하는 실습(Confluent Kafka, MinIO·Glue 데이터 레이크, 보안 S3 접근)과, 아무것도 만들지 않고 Usage Cost API만 읽는 빌링 실습, Aurora 내장 DuckDB와 pg_clickhouse, ClickPipes CDC 뒤 KMS 보호 값 복호화를 다루는 Postgres 실습, S3 위 Hive ORC 테이블을 EMR과 나란히 ClickHouse Cloud로 서빙하는 레이크 실습, RDS MariaDB를 ClickPipes CDC 소스로 쓰는 MySQL / MariaDB 실습, ClickHouse Cloud 직접 질의와 앞단 캐시를 비교하는 서빙 실습입니다.
+ClickHouse Cloud와 연동할 AWS 쪽 인프라를 Terraform으로 구성하는 실습(Confluent Kafka, MinIO·Glue 데이터 레이크, 보안 S3 접근)과, 아무것도 만들지 않고 Usage Cost API만 읽는 빌링 실습, Aurora 내장 DuckDB와 pg_clickhouse, ClickPipes CDC 뒤 KMS 보호 값 복호화를 다루는 Postgres 실습, S3 위 Hive ORC 테이블을 EMR과 나란히 ClickHouse Cloud로 서빙하는 레이크 실습, RDS MariaDB를 ClickPipes CDC 소스로 쓰는 MySQL / MariaDB 실습, ClickHouse Cloud 직접 질의와 앞단 캐시를 비교하는 서빙 실습, warehouse 서비스들을 주소 하나로 쓰는 네트워크 실습입니다.
 
 > 이 저장소는 [litkhai/clickhouse-hols](https://github.com/litkhai/clickhouse-hols)의 `pre-split-2026-10` 태그 시점에서 히스토리와 함께 분리했습니다. 원래 저장소에 있던 마지막 버전: https://github.com/litkhai/clickhouse-hols/tree/pre-split-2026-10
 
@@ -146,6 +152,12 @@ ClickHouse Cloud와 연동할 AWS 쪽 인프라를 Terraform으로 구성하는 
 | 실습 | 내용 | 마지막 실행 |
 |-----|----------------|----------|
 | [labs/serving/direct-vs-cache](labs/serving/direct-vs-cache/) | 높은 QPS에서 요청마다 ClickHouse Cloud에 질의 vs 앞단 캐시: 쿼리 캐시, 사전 집계 테이블, ElastiCache for Valkey·DynamoDB(cache-aside와 서빙 저장소), 애드혹 집계·포인트 조회·실시간 적재 중인 대시보드 | 2026-11-07 (공유 오토스케일링 서비스, S1 서버 통계 일부) |
+
+### 🌐 네트워크 (`labs/network/`)
+
+| 실습 | 내용 | 마지막 실행 |
+|-----|----------------|----------|
+| [labs/network/warehouse-single-endpoint](labs/network/warehouse-single-endpoint/) | warehouse의 쓰기·읽기 전용 서비스를 주소 하나로: 엔드포인트가 TLS SNI로 서비스를 고르므로 DNS(Cloud Map, CNAME)·L4로는 전환이 안 되고, TLS 종단 nginx(HTTP 8443 + native 9440)로는 됨. Cloud API로 읽기 전용 서비스 중지·시작 | 2026-12-08 (공개 엔드포인트, PrivateLink 실행 안 함) |
 
 ### 🔗 관련 저장소
 
