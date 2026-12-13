@@ -48,6 +48,7 @@ These labs are kept, not archived, but most have not been re-run since late 2025
 | [labs/postgres/kms-decrypt-cdc](labs/postgres/kms-decrypt-cdc/) | KMS-wrapped AES-256-CBC values inside jsonb, Aurora PostgreSQL 16 → ClickPipes CDC → decrypted in ClickHouse Cloud: executable UDF calling KMS vs key kept in ClickHouse; access, failure and cost | 2026-11-04 (step by step; IAM-user path not run) |
 | [labs/postgres/clickpipes-kms-decrypt-refresh](labs/postgres/clickpipes-kms-decrypt-refresh/) | ClickPipes Postgres CDC landing ciphertext only, decryption in refreshable MVs beside the pipe: a UDF that keeps the KMS key inside (credentials bound to Cloud egress IPs) vs a key dictionary; CDC never waits, failures heal | 2026-11-04 |
 | [labs/postgres/clickpipes-decrypt-api-refresh](labs/postgres/clickpipes-decrypt-api-refresh/) | Same pipe and refreshable MV, but the UDF calls an application-owned batch decrypt API (Cloud egress IPs + token) instead of KMS: per-column keys with versions, fixed IV, kept-encrypted properties, ciphertext lookups, API outage | 2026-11-11 |
+| [labs/postgres/decrypt-api-initial-load](labs/postgres/decrypt-api-initial-load/) | Rehearsal of the first refresh after the snapshot: 1M ciphertext rows through the UDF into a rate-limited mock decrypt API, local; load time, calls/s, p95, 429/500, retries and CDC lag against CPUs, `max_threads` and UDF workers | 2026-12-13 |
 
 ### 🐬 MySQL / MariaDB (`labs/mysql/`)
 
@@ -140,6 +141,7 @@ ClickHouse Cloud와 연동할 AWS 쪽 인프라를 Terraform으로 구성하는 
 | [labs/postgres/kms-decrypt-cdc](labs/postgres/kms-decrypt-cdc/) | jsonb 안의 KMS 보호 AES-256-CBC 값, Aurora PostgreSQL 16 → ClickPipes CDC → ClickHouse Cloud에서 복호화: KMS를 부르는 실행형 UDF vs ClickHouse에 둔 키, 접근·장애·비용 | 2026-11-04 (단계별 실행, IAM 사용자 경로 미실행) |
 | [labs/postgres/clickpipes-kms-decrypt-refresh](labs/postgres/clickpipes-kms-decrypt-refresh/) | 암호문만 적재하는 ClickPipes Postgres CDC, 파이프 옆 refreshable MV에서 복호화: KMS 키를 안에 두는 UDF(자격 증명은 Cloud egress IP에서만) vs 키 딕셔너리. CDC는 기다리지 않고 장애는 스스로 복구 | 2026-11-04 |
 | [labs/postgres/clickpipes-decrypt-api-refresh](labs/postgres/clickpipes-decrypt-api-refresh/) | 같은 파이프와 refreshable MV에서 UDF가 KMS 대신 애플리케이션의 배치 복호화 API(Cloud egress IP + 토큰)를 부른다: 컬럼별 키와 버전, 고정 IV, 암호문으로 남기는 속성, 암호문 일치 조회, API 장애 | 2026-11-11 |
+| [labs/postgres/decrypt-api-initial-load](labs/postgres/decrypt-api-initial-load/) | 스냅샷 뒤 첫 refresh 리허설: 암호문 100만 행을 UDF로 호출 한도가 있는 mock 복호화 API에 보내기(로컬). CPU · `max_threads` · UDF worker별 적재 시간, calls/s, p95, 429/500, 재시도, CDC 지연 | 2026-12-13 |
 
 ### 🐬 MySQL / MariaDB (`labs/mysql/`)
 
