@@ -1,0 +1,15 @@
+<!-- The executable UDF as ClickHouse Cloud runs it (type executable, JSONEachRow, named arguments). -->
+<functions>
+    <function>
+        <type>executable</type>
+        <name>api_decrypt_props</name>
+        <return_type>String</return_type>
+        <return_name>result</return_name>
+        <argument><type>String</type><name>tenant_id</name></argument>
+        <argument><type>String</type><name>props</name></argument>
+        <format>JSONEachRow</format>
+        <command>main.py</command>
+        <command_read_timeout>600000</command_read_timeout>
+        <command_write_timeout>600000</command_write_timeout>
+    </function>
+</functions>

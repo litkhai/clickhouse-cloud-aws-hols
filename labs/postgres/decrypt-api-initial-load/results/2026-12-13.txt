@@ -1,0 +1,46 @@
+# labs/postgres/decrypt-api-initial-load — bin/run.sh, 2026-12-13, local ClickHouse 26.8.39.19 (Docker, --memory 8g, --cpus as named), mock API base 200 ms + 40 us/row, limit 32, batch 500
+# 'refreshes' in these runs also counted the visibility poller's inserts (fixed in run.sh after the runs) and is left out.
+=== c4mt4
+name=c4mt4 cpus=4 max_threads=4 api_limit=32 udf_workers=4 fail_pct=0
+start=2026-12-13 02:32:58.030 snapshot_visible=2026-12-13 02:36:17.361 (1 s polling)
+snapshot_s	199.3	rows_per_s	5017
+cdc_rows	10400	visible	10400	lag_p50_s	73.9	lag_max_s	201.1	lag_max_during_snapshot_s	201.1	lag_p50_after_snapshot_s	3.1	lag_max_after_snapshot_s	8.1
+app_rows	1010400	distinct_users	1010400	paths	40
+api_calls=2115 ok=2115 http429=0 http500=0 retries=30 span_s=261.4 calls_per_s=8.1 ok_per_s=8.1 rows_ok=1010400 p50_ms=234 p95_ms=266 p99_ms=278 throttle_pct=0.0 peak_concurrency=16
+=== c2mt2
+name=c2mt2 cpus=2 max_threads=2 api_limit=32 udf_workers=4 fail_pct=0
+start=2026-12-13 02:38:02.617 snapshot_visible=2026-12-13 02:42:24.169 (1 s polling)
+snapshot_s	261.6	rows_per_s	3823
+cdc_rows	12800	visible	12800	lag_p50_s	105.8	lag_max_s	263.6	lag_max_during_snapshot_s	263.6	lag_p50_after_snapshot_s	5.1	lag_max_after_snapshot_s	8.1
+app_rows	1012800	distinct_users	1012800	paths	40
+api_calls=2119 ok=2119 http429=0 http500=0 retries=18 span_s=327.1 calls_per_s=6.5 ok_per_s=6.5 rows_ok=1012800 p50_ms=234 p95_ms=266 p99_ms=276 throttle_pct=0.0 peak_concurrency=8
+=== c4mt16
+name=c4mt16 cpus=4 max_threads=16 api_limit=32 udf_workers=4 fail_pct=0
+start=2026-12-13 02:44:06.195 snapshot_visible=2026-12-13 02:46:41.650 (1 s polling)
+snapshot_s	155.5	rows_per_s	6433
+cdc_rows	8600	visible	8600	lag_p50_s	48.5	lag_max_s	156.2	lag_max_during_snapshot_s	156.2	lag_p50_after_snapshot_s	7.2	lag_max_after_snapshot_s	10.2
+app_rows	1008600	distinct_users	1008600	paths	40
+api_calls=2109 ok=2109 http429=0 http500=0 retries=74 span_s=222.8 calls_per_s=9.5 ok_per_s=9.5 rows_ok=1008600 p50_ms=235 p95_ms=272 p99_ms=308 throttle_pct=0.0 peak_concurrency=24
+=== c8mt8
+name=c8mt8 cpus=8 max_threads=8 api_limit=32 udf_workers=4 fail_pct=0
+start=2026-12-13 02:48:19.657 snapshot_visible=2026-12-13 02:49:38.930 (1 s polling)
+snapshot_s	79.3	rows_per_s	12615
+cdc_rows	5600	visible	5600	lag_p50_s	11.4	lag_max_s	79.7	lag_max_during_snapshot_s	79.7	lag_p50_after_snapshot_s	6.4	lag_max_after_snapshot_s	9.4
+app_rows	1005600	distinct_users	1005600	paths	40
+api_calls=2103 ok=2103 http429=0 http500=0 retries=86 span_s=139.5 calls_per_s=15.1 ok_per_s=15.1 rows_ok=1005600 p50_ms=235 p95_ms=268 p99_ms=288 throttle_pct=0.0 peak_concurrency=24
+=== c8mt8w8
+name=c8mt8w8 cpus=8 max_threads=8 api_limit=32 udf_workers=8 fail_pct=0
+start=2026-12-13 02:51:19.196 snapshot_visible=2026-12-13 02:53:27.353 (1 s polling)
+snapshot_s	128.2	rows_per_s	7803
+cdc_rows	7400	visible	7400	lag_p50_s	36.2	lag_max_s	127.9	lag_max_during_snapshot_s	127.9	lag_p50_after_snapshot_s	7.7	lag_max_after_snapshot_s	8.8
+app_rows	1007400	distinct_users	1007400	paths	40
+api_calls=2123 ok=2109 http429=14 http500=0 retries=330 span_s=190.4 calls_per_s=11.1 ok_per_s=11.1 rows_ok=1007400 p50_ms=238 p95_ms=276 p99_ms=305 throttle_pct=0.7 peak_concurrency=34
+=== c4mt4f2
+name=c4mt4f2 cpus=4 max_threads=4 api_limit=32 udf_workers=4 fail_pct=2
+start=2026-12-13 02:55:08.910 snapshot_visible=2026-12-13 02:57:56.112 (1 s polling)
+snapshot_s	167.2	rows_per_s	5981
+cdc_rows	9000	visible	9000	lag_p50_s	56.2	lag_max_s	168.1	lag_max_during_snapshot_s	168.1	lag_p50_after_snapshot_s	5.7	lag_max_after_snapshot_s	9.2
+app_rows	1009000	distinct_users	1009000	paths	40
+api_calls=2146 ok=2111 http429=0 http500=35 retries=60 span_s=230.7 calls_per_s=9.3 ok_per_s=9.2 rows_ok=1009000 p50_ms=232 p95_ms=265 p99_ms=276 throttle_pct=0.0 peak_concurrency=16
+
+[exited with code 0]
