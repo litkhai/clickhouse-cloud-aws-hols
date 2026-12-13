@@ -21,13 +21,18 @@ with open(os.path.join(HERE, "config.json")) as f:
 BATCH = int(CFG.get("batch", 500))
 WORKERS = int(CFG.get("workers", 4))
 RETRIES = int(CFG.get("retries", 8))
+TRACE = bool(CFG.get("trace", False))  # Cloud rehearsal: no API log to read, so each row carries its batch's call trace
 
 
 def call(chunk):
     body = json.dumps({"rows": [{"tenant": r["tenant_id"], "props": r["props"]} for r in chunk]},
                       ensure_ascii=False).encode()
     last = None
+    t0 = time.time()
+    trace = {"b": os.urandom(6).hex(), "t0": round(t0 * 1000), "a": 0, "s429": 0, "s5xx": 0, "err": 0}
     for attempt in range(1, RETRIES + 1):
+        trace["a"] = attempt
+        ts = time.time()
         req = urllib.request.Request(CFG["api_url"], data=body, method="POST",
                                      headers={"content-type": "application/json",
                                               "authorization": "Bearer " + CFG["token"],
@@ -37,13 +42,19 @@ def call(chunk):
                 out = json.load(r)["rows"]
             if len(out) != len(chunk):
                 raise RuntimeError(f"decrypt API returned {len(out)} rows for {len(chunk)}")
+            if TRACE:
+                trace.update(ms=round((time.time() - ts) * 1000), t1=round(time.time() * 1000))
+                for props in out:
+                    props["_lab"] = trace
             return out
         except urllib.error.HTTPError as e:
             if e.code in (401, 403):
                 raise RuntimeError(f"decrypt API refused the call: HTTP {e.code}") from None
             last = RuntimeError(f"decrypt API HTTP {e.code}")
+            trace["s429" if e.code == 429 else "s5xx" if e.code >= 500 else "err"] += 1
         except Exception as e:  # timeouts, connection errors
             last = e
+            trace["err"] += 1
         time.sleep(min(0.25 * 2 ** (attempt - 1), 8))
     raise RuntimeError(f"decrypt API failed after {RETRIES} attempts: {last}")
 

@@ -1,0 +1,4 @@
+{
+  "regions": ["icn1"],
+  "functions": { "api/decrypt.py": { "maxDuration": 30 } }
+}

@@ -1,3 +1,3 @@
 # Runner keys (tools/lab.schema.md). Not run by hol: bin/run.sh builds its own image (ClickHouse + Python 3) and a host-side mock API.
 target: oss
-verified_on: "26.8.39.19"   # local Docker, 6 runs (2/4/8 CPUs, max_threads 2-16, 4/8 UDF workers, 0/2 % API failures), 2026-12-13
+verified_on: "26.8.39.19"   # local Docker, 6 runs (2/4/8 CPUs, max_threads 2-16, 4/8 UDF workers, 0/2 % API failures), 2026-12-13; also ClickHouse Cloud 26.6.1.2708, 1 × 32 GiB / 8 vCPU, max_threads 4-32, 2026-12-13 (cloud/)
