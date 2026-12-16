@@ -1,0 +1,92 @@
+
+### 2026-12-16T07:54:26Z  docker compose up
+ Container polaris-iceberg-write-polaris-1 Healthy 
+
+### 2026-12-16T07:54:36Z  versions
+clickhouse	26.8.39.19
+polaris-api-iceberg-service-1.9.1.jar
+
+### 2026-12-16T07:54:36Z  setup-polaris.sh
+{"name":"ch_writer","federated":false,"properties":{},"createTimestamp":1797407677097,"lastUpdateTimestamp":1797407677097,"entityVersion":1}{"name":"lake_writer","properties":{},"createTimestamp":1797407677162,"lastUpdateTimestamp":1797407677162,"entityVersion":1}principal clickhouse: client id 41ff9985cfbe430e
+
+### 2026-12-16T07:54:37Z  namespace logs (REST)
+{"namespace":["logs"],"properties":{"location":"s3://lake/logs/"}}
+
+### 2026-12-16T07:54:37Z  10-database-local.sql
+
+### 2026-12-16T07:54:37Z  11-create-table.sql
+logs.daily_export
+
+### 2026-12-16T07:54:38Z  partition spec in Polaris (REST loadTable)
+{"format":2,"spec":[{"spec-id":0,"fields":[{"name":"dt","transform":"identity","source-id":2,"field-id":1000}]}],"snapshots":0}
+
+### 2026-12-16T07:54:38Z  15-source.sql
+2026-12-14	43200
+2026-12-15	43200
+2026-12-16	43200
+
+### 2026-12-16T07:54:38Z  20-daily-export.sql day=2026-12-15
+real 0.24
+
+### 2026-12-16T07:54:38Z  20-daily-export.sql day=2026-12-16
+real 0.21
+
+### 2026-12-16T07:54:39Z  30-check.sql (ClickHouse, through Polaris)
+   ┌─────────dt─┬──rows─┬──────────────────first_kst─┬───────────────────last_kst─┬─pii_left─┐
+1. │ 2026-12-15 │ 43200 │ 2026-12-15 00:00:00.000000 │ 2026-12-15 23:59:58.000000 │        0 │
+2. │ 2026-12-16 │ 43200 │ 2026-12-16 00:00:00.000000 │ 2026-12-16 23:59:58.000000 │        0 │
+   └────────────┴───────┴────────────────────────────┴────────────────────────────┴──────────┘
+
+### 2026-12-16T07:54:39Z  Polaris loadTable after exports
+{"location":"s3://lake/logs/daily_export/metadata/00002-1f6ea40e-ac52-4243-bdf9-fd475ce479ac.metadata.json","snapshots":[{"id":1914112085181280022,"op":"append","added":"43200","total":"43200"},{"id":6280157286030665039,"op":"append","added":"43200","total":"86400"}]}
+
+### 2026-12-16T07:54:39Z  objects in s3://lake/logs/daily_export/
+2026-12-16 07:54:39     439743 logs/daily_export/data/data-8b289800-815a-42f5-9f96-5dcbf9520677.parquet
+2026-12-16 07:54:38     415876 logs/daily_export/data/data-f615e105-e7dd-4418-a2cb-d89962854cdf.parquet
+2026-12-16 07:54:38       1001 logs/daily_export/metadata/00000-55996521-a7eb-47e2-a4f2-f5a22bae89df.metadata.json
+2026-12-16 07:54:38       1824 logs/daily_export/metadata/00001-b73d60ab-dc2c-4779-9953-b2fa180194ee.metadata.json
+2026-12-16 07:54:39       2592 logs/daily_export/metadata/00002-1f6ea40e-ac52-4243-bdf9-fd475ce479ac.metadata.json
+2026-12-16 07:54:39       9853 logs/daily_export/metadata/07443539-e6ae-4775-b683-6c004eeb1127.avro
+2026-12-16 07:54:38       9854 logs/daily_export/metadata/ebdc34c6-85c4-4f1f-a41e-92689468d0dc.avro
+2026-12-16 07:54:38       3751 logs/daily_export/metadata/snap-1914112085181280022-2-0d443f52-8551-4ee5-9eaf-e2bbf24720ae.avro
+2026-12-16 07:54:39       3874 logs/daily_export/metadata/snap-6280157286030665039-2-a47e12bc-1c5f-4562-940b-e60540f4fe2a.avro
+2026-12-16 07:54:37       2098 logs/daily_export/metadata/v1.metadata.json
+
+### 2026-12-16T07:54:39Z  verify.py (PyIceberg 0.10, Polaris REST, vended credentials)
+ Container polaris-iceberg-write-verify-run-05ca22035c33 Creating 
+ Container polaris-iceberg-write-verify-run-05ca22035c33 Created 
+format-version: 2
+partition spec: [
+  1000: dt: identity(2)
+]
+snapshots:
+  1914112085181280022 1797407678863 Operation.APPEND {'added-data-files': '1', 'added-records': '43200', 'changed-partition-count': '1', 'total-records': '43200'}
+  6280157286030665039 1797407679114 Operation.APPEND {'added-data-files': '1', 'added-records': '43200', 'changed-partition-count': '1', 'total-records': '86400'}
+data files:
+  Record[20803] 43200 s3://lake/logs/daily_export/data/data-8b289800-815a-42f5-9f96-5dcbf9520677.parquet
+  Record[20802] 43200 s3://lake/logs/daily_export/data/data-f615e105-e7dd-4418-a2cb-d89962854cdf.parquet
+rows via pyiceberg: 86400
+sample message: req=86400 user=1400 rrn=<removed> phone=<removed> 처리 완료
+
+### 2026-12-16T07:54:56Z  done
+
+### 2026-12-16T07:54:56Z  rerun: 20-daily-export.sql day=2026-12-15 again (no cleanup)
+   ┌─────────dt─┬──rows─┬──────────────────first_kst─┬───────────────────last_kst─┬─pii_left─┐
+1. │ 2026-12-15 │ 86400 │ 2026-12-15 00:00:00.000000 │ 2026-12-15 23:59:58.000000 │        0 │
+2. │ 2026-12-16 │ 43200 │ 2026-12-16 00:00:00.000000 │ 2026-12-16 23:59:58.000000 │        0 │
+   └────────────┴───────┴────────────────────────────┴────────────────────────────┴──────────┘
+
+### 2026-12-16T07:54:56Z  DROP PARTITION (refused in 26.8)
+Received exception from server (version 26.8.39):
+Code: 48. DB::Exception: Received from localhost:9000. DB::Exception: Table engine IcebergS3 doesn't support partitioning. (NOT_IMPLEMENTED)
+
+### 2026-12-16T07:54:56Z  25-rerun-day.sql day=2026-12-15 (ALTER DELETE) + 20-daily-export.sql again
+   ┌─────────dt─┬──rows─┬──────────────────first_kst─┬───────────────────last_kst─┬─pii_left─┐
+1. │ 2026-12-15 │ 43200 │ 2026-12-15 00:00:00.000000 │ 2026-12-15 23:59:58.000000 │        0 │
+2. │ 2026-12-16 │ 43200 │ 2026-12-16 00:00:00.000000 │ 2026-12-16 23:59:58.000000 │        0 │
+   └────────────┴───────┴────────────────────────────┴────────────────────────────┴──────────┘
+
+### 2026-12-16T07:54:57Z  verify.py after the rerun
+format-version: 2
+rows via pyiceberg: 86400
+sample message: req=43200 user=3200 rrn=<removed> phone=<removed> 처리 완료

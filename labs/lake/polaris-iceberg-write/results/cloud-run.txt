@@ -1,0 +1,57 @@
+
+### 2026-12-16T08:37:57Z  versions
+clickhouse cloud	26.8.1.969
+
+### 2026-12-16T08:37:57Z  10-database-cloud.sql (vended credentials)
+
+### 2026-12-16T08:37:57Z  11-create-table-cloud.sql
+logs.daily_export
+
+### 2026-12-16T08:37:58Z  15-source.sql
+2026-12-14	43200
+2026-12-15	43200
+2026-12-16	43200
+
+### 2026-12-16T08:37:59Z  20-daily-export.sql day=2026-12-15
+0.703
+
+### 2026-12-16T08:37:59Z  20-daily-export.sql day=2026-12-16
+0.881
+
+### 2026-12-16T08:38:01Z  30-check.sql
+   ┌─────────dt─┬──rows─┬──────────────────first_kst─┬───────────────────last_kst─┬─pii_left─┐
+1. │ 2026-12-15 │ 43200 │ 2026-12-15 00:00:00.000000 │ 2026-12-15 23:59:58.000000 │        0 │
+2. │ 2026-12-16 │ 43200 │ 2026-12-16 00:00:00.000000 │ 2026-12-16 23:59:58.000000 │        0 │
+   └────────────┴───────┴────────────────────────────┴────────────────────────────┴──────────┘
+
+### 2026-12-16T08:38:01Z  rerun day=2026-12-15: 25-rerun-day.sql then 20-daily-export.sql
+   ┌─────────dt─┬──rows─┬──────────────────first_kst─┬───────────────────last_kst─┬─pii_left─┐
+1. │ 2026-12-15 │ 43200 │ 2026-12-15 00:00:00.000000 │ 2026-12-15 23:59:58.000000 │        0 │
+2. │ 2026-12-16 │ 43200 │ 2026-12-16 00:00:00.000000 │ 2026-12-16 23:59:58.000000 │        0 │
+   └────────────┴───────┴────────────────────────────┴────────────────────────────┴──────────┘
+
+### 2026-12-16T08:38:03Z  Polaris loadTable
+{"location":"s3://polaris-iceberg-write-123456789012/logs/daily_export_run2/metadata/00004-9b3a5692-0e5e-4a98-a2bd-8e45ec2493c2.metadata.json","spec":[{"spec-id":0,"fields":[{"name":"dt","transform":"identity","source-id":2,"field-id":1000}]}],"snapshots":[{"op":"append","added":"43200"},{"op":"append","added":"43200"},{"op":"overwrite","added":"0"},{"op":"append","added":"43200"}]}
+
+### 2026-12-16T08:38:03Z  objects
+
+aws: [ERROR]: An error occurred (NoCredentials): Unable to locate credentials. You can configure credentials by running "aws login".
+
+### 2026-12-16T08:38:06Z  done
+
+### 2026-12-16T08:38:12Z  verify.py from outside (PyIceberg 0.10, Polaris on EC2, vended credentials)
+format-version: 2
+partition spec: [
+  1000: dt: identity(2)
+]
+snapshots:
+  6951503797686087387 1797410279770 Operation.APPEND {'added-data-files': '1', 'added-records': '43200', 'changed-partition-count': '1', 'total-records': '43200'}
+  1156328616027088189 1797410280768 Operation.APPEND {'added-data-files': '1', 'added-records': '43200', 'changed-partition-count': '1', 'total-records': '86400'}
+  5454564573189845808 1797410282013 Operation.OVERWRITE {'added-data-files': '0', 'added-records': '0', 'changed-partition-count': '1', 'total-records': '86400'}
+  9092303737274912694 1797410282920 Operation.APPEND {'added-data-files': '1', 'added-records': '43200', 'changed-partition-count': '1', 'total-records': '129600'}
+data files:
+  Record[20802] 43200 s3://polaris-iceberg-write-123456789012/logs/daily_export_run2/data/data-007ef44e-c57a-42c6-a997-80034cc7e581.parquet
+  Record[20803] 43200 s3://polaris-iceberg-write-123456789012/logs/daily_export_run2/data/data-93793486-b5e3-460d-bb52-bf7c25f6c906.parquet
+  Record[20802] 43200 s3://polaris-iceberg-write-123456789012/logs/daily_export_run2/data/data-6279132e-d3f3-45fc-bbe1-37adcfd81972.parquet
+rows via pyiceberg: 86400
+sample message: req=43200 user=3200 rrn=<removed> phone=<removed> 처리 완료
