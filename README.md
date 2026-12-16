@@ -4,7 +4,7 @@
 
 ## English
 
-Terraform labs that stand up AWS-side infrastructure for ClickHouse Cloud — Confluent Kafka, MinIO and Glue data lakes, and secure S3 access — and a billing lab that reads the Usage Cost API and creates nothing, and Postgres labs on Aurora's embedded DuckDB and pg_clickhouse, and on decrypting KMS-protected values after ClickPipes CDC, a lake lab on Hive ORC tables in S3 served by ClickHouse Cloud next to EMR, a MySQL / MariaDB lab on RDS MariaDB as a ClickPipes CDC source, a serving lab that compares querying ClickHouse Cloud directly with a cache in front, and a network lab on one address for the services of a warehouse.
+Terraform labs that stand up AWS-side infrastructure for ClickHouse Cloud — Confluent Kafka, MinIO and Glue data lakes, and secure S3 access — and a billing lab that reads the Usage Cost API and creates nothing, and Postgres labs on Aurora's embedded DuckDB and pg_clickhouse, and on decrypting KMS-protected values after ClickPipes CDC, a lake lab on Hive ORC tables in S3 served by ClickHouse Cloud next to EMR, a lake lab on writing Iceberg tables through an Apache Polaris catalog, a MySQL / MariaDB lab on RDS MariaDB as a ClickPipes CDC source, a serving lab that compares querying ClickHouse Cloud directly with a cache in front, and a network lab on one address for the services of a warehouse.
 
 > This repository was split out of [litkhai/clickhouse-hols](https://github.com/litkhai/clickhouse-hols) on the `pre-split-2026-10` tag, with history. The last version of these labs in the original repository: https://github.com/litkhai/clickhouse-hols/tree/pre-split-2026-10
 
@@ -25,6 +25,7 @@ These labs are kept, not archived, but most have not been re-run since late 2025
 | [labs/lake/terraform-minio-on-aws](labs/lake/terraform-minio-on-aws/) | MinIO on AWS via Terraform | 2025-11-16 |
 | [labs/lake/terraform-glue-s3-chc-integration](labs/lake/terraform-glue-s3-chc-integration/) | ClickHouse Cloud with the AWS Glue catalog | 2025-11-17 |
 | [labs/lake/hive-orc-s3-serving](labs/lake/hive-orc-s3-serving/) | Hive-catalog ORC tables on S3 (Glue as the metastore) read and served by ClickHouse Cloud (`s3()`, MergeTree, explode MV, refreshable MV), the same explode and BI queries on EMR Spark, timings and cost | 2026-11-25 |
+| [labs/lake/polaris-iceberg-write](labs/lake/polaris-iceberg-write/) | ClickHouse writes Iceberg tables through an Apache Polaris REST catalog (`DataLakeCatalog`, `INSERT … SELECT`): one KST day per partition, personal data removed on export, re-runs with `ALTER … DELETE`, read back with PyIceberg; local Docker and ClickHouse Cloud + EC2 | 2026-12-16 |
 
 ### 🪣 S3 (`labs/s3/`)
 
@@ -118,6 +119,7 @@ ClickHouse Cloud와 연동할 AWS 쪽 인프라를 Terraform으로 구성하는 
 | [labs/lake/terraform-minio-on-aws](labs/lake/terraform-minio-on-aws/) | Terraform으로 AWS에 MinIO 구성 | 2025-11-16 |
 | [labs/lake/terraform-glue-s3-chc-integration](labs/lake/terraform-glue-s3-chc-integration/) | ClickHouse Cloud + AWS Glue 카탈로그 | 2025-11-17 |
 | [labs/lake/hive-orc-s3-serving](labs/lake/hive-orc-s3-serving/) | S3 위 Hive 카탈로그 ORC 테이블(Glue 메타스토어)을 ClickHouse Cloud로 읽고 서빙(`s3()`, MergeTree, explode MV, refreshable MV), 같은 explode·BI 쿼리를 EMR Spark로, 시간과 비용 | 2026-11-25 |
+| [labs/lake/polaris-iceberg-write](labs/lake/polaris-iceberg-write/) | ClickHouse가 Apache Polaris REST 카탈로그를 거쳐 Iceberg 테이블에 쓰기(`DataLakeCatalog`, `INSERT … SELECT`): KST 하루 = 파티션 하나, 내보낼 때 개인정보 삭제, `ALTER … DELETE`로 재실행, PyIceberg로 확인. 로컬 Docker와 ClickHouse Cloud + EC2 | 2026-12-16 |
 
 ### 🪣 S3 (`labs/s3/`)
 

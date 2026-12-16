@@ -1,0 +1,10 @@
+# Runner key (tools/lab.schema.md): the Cloud build the lab last ran against, 2026-12-16 (README banner).
+# hol does not run this lab (Polaris + RustFS locally, ClickHouse Cloud + EC2 + S3 on AWS), so there is no clickhouse key.
+verified_on: 26.8.1.969
+web: true
+title_ko: "Apache Polaris를 거쳐 ClickHouse에서 Iceberg 테이블에 쓰기"
+summary_ko: "Polaris REST 카탈로그를 DataLakeCatalog로 붙여 ClickHouse에서 Iceberg 테이블을 만들고, KST 하루치 로그를 개인정보를 지운 채 INSERT하고, 재실행을 DELETE로 처리하는 실습입니다."
+title_en: "Iceberg writes through Polaris"
+summary_en: "Mount an Apache Polaris REST catalog as a DataLakeCatalog, create an Iceberg table from ClickHouse, INSERT one KST day of logs with personal data removed, and handle re-runs with DELETE."
+category: feature
+tags: [data-lake, ingestion]
