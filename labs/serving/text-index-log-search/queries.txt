@@ -1,0 +1,21 @@
+a_like_rare|message LIKE '%로그인 기록%'|7d
+a2_like_padded_rare|message LIKE '% 로그인 기록 %'|7d
+b_position_rare|position(message, '로그인 기록') > 0|7d
+c1_hasAllTokens_rare|hasAllTokens(message, ['로그인', '기록'])|7d
+c2_hasToken_and_rare|hasToken(message, '로그인') AND hasToken(message, '기록')|7d
+c3_hasAllTokens_plus_like_rare|hasAllTokens(message, ['로그인', '기록']) AND message LIKE '%로그인 기록%'|7d
+c4_hasToken_single_common|hasToken(message, '로그인')|7d
+d1_like_id|message LIKE '%7f3a9c21%'|7d
+d2_hasToken_id|hasToken(message, '7f3a9c21')|7d
+e1_like_medium|message LIKE '%배치 실패%'|7d
+e2_hasAllTokens_medium|hasAllTokens(message, ['배치', '실패'])|7d
+e3_like_common|message LIKE '%처리 완료%'|7d
+e4_hasAllTokens_common|hasAllTokens(message, ['처리', '완료'])|7d
+f1_like_rare_30d|message LIKE '%로그인 기록%'|30d
+f2_hasAllTokens_rare_30d|hasAllTokens(message, ['로그인', '기록'])|30d
+g1_position_two_terms|position(message, '사업자등록') > 0 AND position(message, '7f3a9c21') > 0|7d
+g2_hasAllTokens_two_terms|hasAllTokens(message, ['사업자등록', '7f3a9c21'])|7d
+d3_like_id_30d|message LIKE '%7f3a9c21%'|30d
+d4_hasToken_id_30d|hasToken(message, '7f3a9c21')|30d
+g3_position_two_terms_30d|position(message, '사업자등록') > 0 AND position(message, '7f3a9c21') > 0|30d
+g4_hasAllTokens_two_terms_30d|hasAllTokens(message, ['사업자등록', '7f3a9c21'])|30d

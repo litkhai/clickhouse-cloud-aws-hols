@@ -1,0 +1,10 @@
+# Runner key (tools/lab.schema.md): the Cloud build the lab last ran against, 2026-12-16 (README banner).
+# hol does not run this lab (ClickHouse Cloud, 2 x 100 M rows), so there is no clickhouse key.
+verified_on: 26.8.1.969
+web: true
+title_ko: "한국어 로그의 LIKE 검색과 텍스트 인덱스"
+summary_ko: "로그 1억 행에서 LIKE '%…%'·position()·hasAllTokens가 텍스트 인덱스를 쓰는지, splitByNonAlpha와 ngrams(3) 토크나이저별로 읽는 양과 인덱스 크기를 잰 실습입니다."
+title_en: "Text index and LIKE search"
+summary_en: "On 100 M log rows, which of LIKE '%…%', position() and hasAllTokens use a text index, and how much they read and the index costs, with the splitByNonAlpha and ngrams(3) tokenizers."
+category: feature
+tags: [full-text-search, index, performance, observability]

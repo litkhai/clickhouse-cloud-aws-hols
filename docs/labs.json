@@ -1,6 +1,6 @@
 {
   "repo": "clickhouse-cloud-aws-hols",
-  "generated": "2026-12-16T08:45:03Z",
+  "generated": "2026-12-16T09:06:56Z",
   "labs": [
     {
       "path": "labs/billing/usage-cost",
@@ -135,6 +135,23 @@
       ],
       "readme_ko": "https://github.com/litkhai/clickhouse-cloud-aws-hols/blob/main/labs/s3/terraform-chc-secures3-aws/README.md#한국어",
       "readme_en": "https://github.com/litkhai/clickhouse-cloud-aws-hols/blob/main/labs/s3/terraform-chc-secures3-aws/README.md#english"
+    },
+    {
+      "path": "labs/serving/text-index-log-search",
+      "title_ko": "한국어 로그의 LIKE 검색과 텍스트 인덱스",
+      "summary_ko": "로그 1억 행에서 LIKE '%…%'·position()·hasAllTokens가 텍스트 인덱스를 쓰는지, splitByNonAlpha와 ngrams(3) 토크나이저별로 읽는 양과 인덱스 크기를 잰 실습입니다.",
+      "title_en": "Text index and LIKE search",
+      "summary_en": "On 100 M log rows, which of LIKE '%…%', position() and hasAllTokens use a text index, and how much they read and the index costs, with the splitByNonAlpha and ngrams(3) tokenizers.",
+      "category": "feature",
+      "verified_on": "26.8.1.969",
+      "tags": [
+        "full-text-search",
+        "index",
+        "performance",
+        "observability"
+      ],
+      "readme_ko": "https://github.com/litkhai/clickhouse-cloud-aws-hols/blob/main/labs/serving/text-index-log-search/README.md#한국어",
+      "readme_en": "https://github.com/litkhai/clickhouse-cloud-aws-hols/blob/main/labs/serving/text-index-log-search/README.md#english"
     }
   ]
 }

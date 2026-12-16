@@ -4,7 +4,7 @@
 
 ## English
 
-Terraform labs that stand up AWS-side infrastructure for ClickHouse Cloud — Confluent Kafka, MinIO and Glue data lakes, and secure S3 access — and a billing lab that reads the Usage Cost API and creates nothing, and Postgres labs on Aurora's embedded DuckDB and pg_clickhouse, and on decrypting KMS-protected values after ClickPipes CDC, a lake lab on Hive ORC tables in S3 served by ClickHouse Cloud next to EMR, a lake lab on writing Iceberg tables through an Apache Polaris catalog, a MySQL / MariaDB lab on RDS MariaDB as a ClickPipes CDC source, a serving lab that compares querying ClickHouse Cloud directly with a cache in front, and a network lab on one address for the services of a warehouse.
+Terraform labs that stand up AWS-side infrastructure for ClickHouse Cloud — Confluent Kafka, MinIO and Glue data lakes, and secure S3 access — and a billing lab that reads the Usage Cost API and creates nothing, and Postgres labs on Aurora's embedded DuckDB and pg_clickhouse, and on decrypting KMS-protected values after ClickPipes CDC, a lake lab on Hive ORC tables in S3 served by ClickHouse Cloud next to EMR, a lake lab on writing Iceberg tables through an Apache Polaris catalog, a MySQL / MariaDB lab on RDS MariaDB as a ClickPipes CDC source, a serving lab that compares querying ClickHouse Cloud directly with a cache in front, a serving lab on text indexes for substring search in Korean logs, and a network lab on one address for the services of a warehouse.
 
 > This repository was split out of [litkhai/clickhouse-hols](https://github.com/litkhai/clickhouse-hols) on the `pre-split-2026-10` tag, with history. The last version of these labs in the original repository: https://github.com/litkhai/clickhouse-hols/tree/pre-split-2026-10
 
@@ -62,6 +62,7 @@ These labs are kept, not archived, but most have not been re-run since late 2025
 | Lab | What it covers | Last run |
 |-----|----------------|----------|
 | [labs/serving/direct-vs-cache](labs/serving/direct-vs-cache/) | ClickHouse Cloud queried on every request at high QPS vs a cache in front: query cache, pre-aggregated tables, ElastiCache for Valkey and DynamoDB (cache-aside and as the serving store), for ad-hoc aggregation, point lookups and a hot dashboard with live inserts | 2026-11-07 (shared autoscaling service; S1 server stats partial) |
+| [labs/serving/text-index-log-search](labs/serving/text-index-log-search/) | Substring search on 100 M Korean log rows: which of `LIKE '%…%'`, `position()` and `hasAllTokens` use a text index, bytes read and index size with the `splitByNonAlpha` and `ngrams(3)` tokenizers | 2026-12-16 |
 
 ### 🌐 Network (`labs/network/`)
 
@@ -156,6 +157,7 @@ ClickHouse Cloud와 연동할 AWS 쪽 인프라를 Terraform으로 구성하는 
 | 실습 | 내용 | 마지막 실행 |
 |-----|----------------|----------|
 | [labs/serving/direct-vs-cache](labs/serving/direct-vs-cache/) | 높은 QPS에서 요청마다 ClickHouse Cloud에 질의 vs 앞단 캐시: 쿼리 캐시, 사전 집계 테이블, ElastiCache for Valkey·DynamoDB(cache-aside와 서빙 저장소), 애드혹 집계·포인트 조회·실시간 적재 중인 대시보드 | 2026-11-07 (공유 오토스케일링 서비스, S1 서버 통계 일부) |
+| [labs/serving/text-index-log-search](labs/serving/text-index-log-search/) | 한국어 로그 1억 행의 부분 문자열 검색: `LIKE '%…%'`, `position()`, `hasAllTokens` 중 무엇이 텍스트 인덱스를 쓰는지, `splitByNonAlpha`·`ngrams(3)` 토크나이저별 읽는 양과 인덱스 크기 | 2026-12-16 |
 
 ### 🌐 네트워크 (`labs/network/`)
 
