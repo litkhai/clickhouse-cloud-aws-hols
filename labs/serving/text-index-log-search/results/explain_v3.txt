@@ -1,0 +1,1284 @@
+===== a_like_rare on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== a_like_rare on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: [])
+            Parts: 27/27
+            Granules: 1156/1156
+          Ranges: 27
+===== a2_like_padded_rare on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== a2_like_padded_rare on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: ["기록", "로그인"])
+            Parts: 10/27
+            Granules: 11/1156
+          Ranges: 11
+===== b_position_rare on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== b_position_rare on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Ranges: 27
+===== c1_hasAllTokens_rare on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== c1_hasAllTokens_rare on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: ["기록", "로그인"])
+            Parts: 10/27
+            Granules: 11/1156
+          Ranges: 11
+===== c2_hasToken_and_rare on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== c2_hasToken_and_rare on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: ["기록", "로그인"])
+            Parts: 27/27
+            Granules: 1156/1156
+          Ranges: 27
+===== c3_hasAllTokens_plus_like_rare on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== c3_hasAllTokens_plus_like_rare on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: ["기록", "로그인"])
+            Parts: 10/27
+            Granules: 11/1156
+          Ranges: 11
+===== c4_hasToken_single_common on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== c4_hasToken_single_common on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: ["로그인"])
+            Parts: 27/27
+            Granules: 1156/1156
+          Ranges: 27
+===== d1_like_id on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== d1_like_id on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: [])
+            Parts: 0/27
+            Granules: 0/1156
+          Ranges: 0
+===== d2_hasToken_id on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== d2_hasToken_id on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: ["7f3a9c21"])
+            Parts: 0/27
+            Granules: 0/1156
+          Ranges: 0
+===== e1_like_medium on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== e1_like_medium on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: [])
+            Parts: 27/27
+            Granules: 1156/1156
+          Ranges: 27
+===== e2_hasAllTokens_medium on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== e2_hasAllTokens_medium on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: ["배치", "실패"])
+            Parts: 26/27
+            Granules: 1155/1156
+          Ranges: 26
+===== e3_like_common on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== e3_like_common on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: [])
+            Parts: 27/27
+            Granules: 1156/1156
+          Ranges: 27
+===== e4_hasAllTokens_common on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== e4_hasAllTokens_common on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: ["완료", "처리"])
+            Parts: 27/27
+            Granules: 1156/1156
+          Ranges: 27
+===== f1_like_rare_30d on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1794787200\', +Inf))
+            Parts: 130/130
+            Granules: 12230/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20773, +Inf))
+            Parts: 130/130
+            Granules: 12230/12230
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1794787200\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 130/130
+            Granules: 5006/12230
+            Search Algorithm: binary search
+          Ranges: 130
+===== f1_like_rare_30d on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1794787200\', +Inf))
+            Parts: 143/143
+            Granules: 12213/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20773, +Inf))
+            Parts: 143/143
+            Granules: 12213/12213
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1794787200\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 112/143
+            Granules: 4961/12213
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: [])
+            Parts: 112/112
+            Granules: 4961/4961
+          Ranges: 112
+===== f2_hasAllTokens_rare_30d on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1794787200\', +Inf))
+            Parts: 130/130
+            Granules: 12230/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20773, +Inf))
+            Parts: 130/130
+            Granules: 12230/12230
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1794787200\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 130/130
+            Granules: 5006/12230
+            Search Algorithm: binary search
+          Ranges: 130
+===== f2_hasAllTokens_rare_30d on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1794787200\', +Inf))
+            Parts: 143/143
+            Granules: 12213/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20773, +Inf))
+            Parts: 143/143
+            Granules: 12213/12213
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1794787200\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 112/143
+            Granules: 4961/12213
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: ["기록", "로그인"])
+            Parts: 33/112
+            Granules: 46/4961
+          Ranges: 44
+===== g1_position_two_terms on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== g1_position_two_terms on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Ranges: 27
+===== g2_hasAllTokens_two_terms on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 31/130
+            Granules: 2854/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 31/31
+            Granules: 2854/2854
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 31/31
+            Granules: 1168/2854
+            Search Algorithm: binary search
+          Ranges: 31
+===== g2_hasAllTokens_two_terms on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1796774400\', +Inf))
+            Parts: 34/143
+            Granules: 2847/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20796, +Inf))
+            Parts: 34/34
+            Granules: 2847/2847
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1796774400\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 27/34
+            Granules: 1156/2847
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: ["7f3a9c21", "사업자등록"])
+            Parts: 0/27
+            Granules: 0/1156
+          Ranges: 0
+===== d3_like_id_30d on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1794787200\', +Inf))
+            Parts: 130/130
+            Granules: 12230/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20773, +Inf))
+            Parts: 130/130
+            Granules: 12230/12230
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1794787200\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 130/130
+            Granules: 5006/12230
+            Search Algorithm: binary search
+          Ranges: 130
+===== d3_like_id_30d on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1794787200\', +Inf))
+            Parts: 143/143
+            Granules: 12213/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20773, +Inf))
+            Parts: 143/143
+            Granules: 12213/12213
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1794787200\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 112/143
+            Granules: 4961/12213
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: [])
+            Parts: 1/112
+            Granules: 1/4961
+          Ranges: 1
+===== d4_hasToken_id_30d on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1794787200\', +Inf))
+            Parts: 130/130
+            Granules: 12230/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20773, +Inf))
+            Parts: 130/130
+            Granules: 12230/12230
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1794787200\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 130/130
+            Granules: 5006/12230
+            Search Algorithm: binary search
+          Ranges: 130
+===== d4_hasToken_id_30d on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1794787200\', +Inf))
+            Parts: 143/143
+            Granules: 12213/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20773, +Inf))
+            Parts: 143/143
+            Granules: 12213/12213
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1794787200\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 112/143
+            Granules: 4961/12213
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: ["7f3a9c21"])
+            Parts: 1/112
+            Granules: 1/4961
+          Ranges: 1
+===== g3_position_two_terms_30d on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1794787200\', +Inf))
+            Parts: 130/130
+            Granules: 12230/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20773, +Inf))
+            Parts: 130/130
+            Granules: 12230/12230
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1794787200\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 130/130
+            Granules: 5006/12230
+            Search Algorithm: binary search
+          Ranges: 130
+===== g3_position_two_terms_30d on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1794787200\', +Inf))
+            Parts: 143/143
+            Granules: 12213/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20773, +Inf))
+            Parts: 143/143
+            Granules: 12213/12213
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1794787200\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 112/143
+            Granules: 4961/12213
+            Search Algorithm: binary search
+          Ranges: 112
+===== g4_hasAllTokens_two_terms_30d on logs_plain =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (ti_lab.logs_plain)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1794787200\', +Inf))
+            Parts: 130/130
+            Granules: 12230/12230
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20773, +Inf))
+            Parts: 130/130
+            Granules: 12230/12230
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1794787200\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 130/130
+            Granules: 5006/12230
+            Search Algorithm: binary search
+          Ranges: 130
+===== g4_hasAllTokens_two_terms_30d on logs_text =====
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression
+        ReadFromMergeTree (ti_lab.logs_text)
+        Indexes:
+          Min-Max
+            Keys:
+              ts
+            Condition: (ts in [\'1794787200\', +Inf))
+            Parts: 143/143
+            Granules: 12213/12213
+          Partition
+            Keys:
+              toDate(ts)
+            Condition: (toDate(ts) in [20773, +Inf))
+            Parts: 143/143
+            Granules: 12213/12213
+          PrimaryKey
+            Keys:
+              service
+              ts
+            Condition: and((ts in [\'1794787200\', +Inf)), (service in [\'batch-a\', \'batch-a\']))
+            Parts: 112/143
+            Granules: 4961/12213
+            Search Algorithm: binary search
+          Skip
+            Name: idx_message
+            Description: text GRANULARITY 100000000
+            Condition: (mode: All; tokens: ["7f3a9c21", "사업자등록"])
+            Parts: 1/112
+            Granules: 1/4961
+          Ranges: 1

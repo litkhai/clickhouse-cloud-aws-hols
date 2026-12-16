@@ -1,0 +1,10 @@
+n1_like_rare|message LIKE '%로그인 기록%'|all
+n2_like_medium|message LIKE '%배치 실패%'|all
+n3_like_common|message LIKE '%처리 완료%'|all
+n4_like_id|message LIKE '%7f3a9c21%'|all
+n5_like_word|message LIKE '%사업자등록%'|all
+n6_position_rare|position(message, '로그인 기록') > 0|all
+n7_hasAllTokens_rare|hasAllTokens(message, ['로그인', '기록'])|all
+n8_ilike_rare|message ILIKE '%로그인 기록%'|ngram
+n9_lower_like_rare|lower(message) LIKE '%로그인 기록%'|ngram
+n10_hasAllTokens_string_rare|hasAllTokens(message, '로그인 기록')|all

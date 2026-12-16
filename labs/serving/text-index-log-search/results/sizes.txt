@@ -1,0 +1,22 @@
+2026-12-16 08:10:07
+0000000002	1	2026-12-16T08:03:48Z
+   ┌─table──────┬─active_parts─┬──────rows─┬─compressed─┬─uncompressed─┬─on_disk───┬─idx_c_bytes─┬─idx_compressed─┬─idx_uncompressed─┐
+1. │ logs_text  │          143 │ 100000000 │ 12.13 GiB  │ 45.81 GiB    │ 22.78 GiB │ 11439980931 │ 10.65 GiB      │ 12.48 GiB        │
+2. │ logs_plain │          130 │ 100000000 │ 12.13 GiB  │ 45.07 GiB    │ 12.13 GiB │           0 │ 0.00 B         │ 0.00 B           │
+   └────────────┴──────────────┴───────────┴────────────┴──────────────┴───────────┴─────────────┴────────────────┴──────────────────┘
+   ┌─table─────┬─name────────┬─type_full─────────────────────────┬─granularity─┬─c─────────┬─u─────────┬─marks_bytes─┐
+1. │ logs_text │ idx_message │ text(tokenizer = splitByNonAlpha) │   100000000 │ 10.65 GiB │ 12.48 GiB │       21450 │
+   └───────────┴─────────────┴───────────────────────────────────┴─────────────┴───────────┴───────────┴─────────────┘
+   ┌─table──────┬─column────────┬─c──────────┬─u─────────┐
+1. │ logs_plain │ level         │ 0.00 B     │ 0.00 B    │
+2. │ logs_plain │ message       │ 0.00 B     │ 0.00 B    │
+3. │ logs_plain │ service       │ 0.00 B     │ 0.00 B    │
+4. │ logs_plain │ ts            │ 0.00 B     │ 0.00 B    │
+5. │ logs_text  │ _block_offset │ 131.61 KiB │ 25.43 MiB │
+6. │ logs_text  │ level         │ 711.15 KiB │ 3.19 MiB  │
+7. │ logs_text  │ message       │ 407.32 MiB │ 1.47 GiB  │
+8. │ logs_text  │ service       │ 9.43 KiB   │ 3.19 MiB  │
+9. │ logs_text  │ ts            │ 5.78 MiB   │ 25.43 MiB │
+   └────────────┴───────────────┴────────────┴───────────┘
+c-...-qgpd1pa-0	4
+c-...-qafhyr3-0	4
