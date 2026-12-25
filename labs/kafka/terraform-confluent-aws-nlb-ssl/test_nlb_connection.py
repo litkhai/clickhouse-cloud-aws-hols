@@ -9,7 +9,7 @@ import sys
 # Note: Using self-signed certificate requires disabling certificate verification
 # For production, use a proper CA-signed certificate
 nlb_config = {
-    'bootstrap.servers': 'confluent-server-nlb-7a232632237e1127.elb.ap-northeast-2.amazonaws.com:9094',
+    'bootstrap.servers': 'confluent-server-nlb-xxx.elb.ap-northeast-2.amazonaws.com:9094',
     'security.protocol': 'SASL_SSL',
     'sasl.mechanism': 'PLAIN',
     'sasl.username': 'admin',

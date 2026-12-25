@@ -9,7 +9,7 @@ from confluent_kafka.admin import AdminClient
 
 # NLB connection with SSL but disable certificate verification
 nlb_config = {
-    'bootstrap.servers': 'confluent-server-nlb-89e02373ca2b3bc1.elb.ap-northeast-2.amazonaws.com:9094',
+    'bootstrap.servers': 'confluent-server-nlb-xxx.elb.ap-northeast-2.amazonaws.com:9094',
     'security.protocol': 'SASL_SSL',
     'sasl.mechanism': 'PLAIN',
     'sasl.username': 'admin',
