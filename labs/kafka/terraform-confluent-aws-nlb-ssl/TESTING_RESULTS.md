@@ -10,7 +10,7 @@
 
 - **AWS Region**: ap-northeast-2 (Seoul)
 - **Kafka Version**: Confluent Platform 7.8.0
-- **NLB DNS**: confluent-server-nlb-89e02373ca2b3bc1.elb.ap-northeast-2.amazonaws.com
+- **NLB DNS**: confluent-server-nlb-xxx.elb.ap-northeast-2.amazonaws.com
 - **EC2 DNS**: ec2-203-0-113-21.ap-northeast-2.compute.amazonaws.com
 - **Test Client**: Python confluent-kafka library
 
@@ -40,7 +40,7 @@ All AWS resources were successfully created:
 
 # SSL Certificate
 ✓ Certificate CN: kafka-nlb
-✓ Certificate SAN: confluent-server-nlb-89e02373ca2b3bc1.elb.ap-northeast-2.amazonaws.com
+✓ Certificate SAN: confluent-server-nlb-xxx.elb.ap-northeast-2.amazonaws.com
 ✓ Certificate matches NLB DNS perfectly
 ```
 
@@ -73,7 +73,7 @@ config = {
 **Configuration**:
 ```python
 config = {
-    'bootstrap.servers': 'confluent-server-nlb-89e02373ca2b3bc1.elb.ap-northeast-2.amazonaws.com:9094',
+    'bootstrap.servers': 'confluent-server-nlb-xxx.elb.ap-northeast-2.amazonaws.com:9094',
     'security.protocol': 'SASL_SSL',
     'sasl.mechanism': 'PLAIN',
     'sasl.username': 'admin',
@@ -99,7 +99,7 @@ SSL handshake failed: connecting to a PLAINTEXT broker listener?
 **Configuration**:
 ```python
 config = {
-    'bootstrap.servers': 'confluent-server-nlb-89e02373ca2b3bc1.elb.ap-northeast-2.amazonaws.com:9094',
+    'bootstrap.servers': 'confluent-server-nlb-xxx.elb.ap-northeast-2.amazonaws.com:9094',
     'security.protocol': 'SASL_SSL',
     'sasl.mechanism': 'PLAIN',
     'sasl.username': 'admin',

@@ -6,7 +6,7 @@ When connecting to Kafka via NLB, you may encounter:
 
 ```
 tls: failed to verify certificate: x509: certificate is not valid for any names,
-but wanted to match confluent-server-nlb-31fb841812c887f0.elb.ap-northeast-2.amazonaws.com
+but wanted to match confluent-server-nlb-xxx.elb.ap-northeast-2.amazonaws.com
 ```
 
 This happens because the certificate CN doesn't match the NLB DNS name.
