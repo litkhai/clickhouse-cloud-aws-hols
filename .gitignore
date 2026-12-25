@@ -48,3 +48,9 @@ labs/postgres/*/config.env.destroyed-*
 labs/postgres/*/work/
 labs/postgres/*/*.duckdb
 labs/postgres/*/**/*.parquet
+
+# athena-duckdb lab: generated config (holds passwords), run output, fetched query set and data
+labs/lake/athena-duckdb-clickhouse/service.env
+labs/lake/athena-duckdb-clickhouse/config.env
+labs/lake/athena-duckdb-clickhouse/out/
+labs/lake/athena-duckdb-clickhouse/work/

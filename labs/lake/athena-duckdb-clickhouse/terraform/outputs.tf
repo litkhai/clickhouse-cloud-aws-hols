@@ -1,0 +1,15 @@
+output "AWS_REGION" { value = var.aws_region }
+output "BUCKET" { value = aws_s3_bucket.data.bucket }
+output "AURORA_CLUSTER_ID" { value = try(aws_rds_cluster.this[0].id, "") }
+output "AURORA_INSTANCE_ID" { value = try(aws_rds_cluster_instance.this[0].id, "") }
+output "AURORA_CLASS" { value = var.create_aurora ? var.aurora_instance_class : "" }
+output "AURORA_HOST" { value = try(aws_rds_cluster.this[0].endpoint, "") }
+output "AURORA_SECRET_ARN" { value = try(aws_rds_cluster.this[0].master_user_secret[0].secret_arn, "") }
+output "GENERATOR_ID" { value = try(aws_instance.generator[0].id, "") }
+output "GENERATOR_PUBLIC_IP" { value = try(aws_instance.generator[0].public_ip, "") }
+output "CHC_S3_ROLE_ARN" { value = try(aws_iam_role.chc_s3[0].arn, "") }
+output "GLUE_PARQUET_DB" { value = aws_glue_catalog_database.parquet[0].name }
+output "GLUE_ICEBERG_DB" { value = aws_glue_catalog_database.iceberg[0].name }
+output "GLUE_CATALOG_ARN" { value = local.glue_catalog_arn }
+output "ATHENA_WORKGROUP" { value = aws_athena_workgroup.this[0].name }
+output "ATHENA_WORKGROUP_DUCKDB" { value = aws_athena_workgroup.duckdb[0].name }
