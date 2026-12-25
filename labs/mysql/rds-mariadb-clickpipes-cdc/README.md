@@ -14,7 +14,7 @@ Builds an RDS MariaDB source the way ClickPipes MySQL CDC expects it, then creat
 
 ### Answer
 
-- **72 hours is the floor.** With the ClickPipes user able to read `mysql.rds_configuration`, `binlog retention hours` unset, 24 or 71 is rejected: `RDS/Aurora setting 'binlog retention hours' should be at least 72, currently 24`. 72 and 168 are accepted. RDS MySQL behaves the same.
+- **72 hours is the floor.** With the ClickPipes user able to read `mysql.rds_configuration`, `binlog retention hours` unset, 24 or 71 is rejected: `RDS/Aurora setting 'binlog retention hours' should be at least 72, currently 24`. 72 and 168 are accepted. RDS MySQL behaves the same. The official docs said 24 hours and left out `SLAVE MONITOR` when this lab first ran; [ClickHouse/ClickHouse#130422](https://github.com/ClickHouse/ClickHouse/pull/130422), merged 2026-11-10, corrected both.
 - **Grant `SELECT ON mysql.rds_configuration`.** The create call reads the retention from that table; without access it skips the check and the pipe is created at any retention.
 - **MariaDB needs `SLAVE MONITOR`** besides `REPLICATION CLIENT` and `REPLICATION SLAVE`: without it the create call fails with `ERROR 1227 … SLAVE MONITOR privilege` (11.8.9 and 10.11.19).
 - **Same checks on Aurora MySQL 3.14.0 and on MariaDB 10.5.28 / 10.6.23** (second run, `RUN-2026-11-10.md`). Without an RDS setting to read — self-managed MySQL 8.4 / MariaDB 11.8 — the floor is `binlog_expire_logs_seconds` ≥ 259200 (72 hours).
@@ -58,7 +58,7 @@ ClickPipes MySQL CDC가 기대하는 대로 RDS MariaDB 소스를 만든 뒤, �
 
 ### 답
 
-- **하한은 72시간이다.** ClickPipes 사용자가 `mysql.rds_configuration`을 읽을 수 있으면 `binlog retention hours`가 미설정·24·71일 때 거부된다: `RDS/Aurora setting 'binlog retention hours' should be at least 72, currently 24`. 72와 168은 통과. RDS MySQL도 같다.
+- **하한은 72시간이다.** ClickPipes 사용자가 `mysql.rds_configuration`을 읽을 수 있으면 `binlog retention hours`가 미설정·24·71일 때 거부된다: `RDS/Aurora setting 'binlog retention hours' should be at least 72, currently 24`. 72와 168은 통과. RDS MySQL도 같다. 실습을 처음 돌릴 때 공식 문서는 24시간으로 안내했고 `SLAVE MONITOR`가 빠져 있었다. 2026-11-10에 머지된 [ClickHouse/ClickHouse#130422](https://github.com/ClickHouse/ClickHouse/pull/130422)가 둘 다 고쳤다.
 - **`SELECT ON mysql.rds_configuration`을 준다.** 생성 호출은 보관 시간을 이 테이블에서 읽는다. 읽지 못하면 검사를 건너뛰고 보관 시간과 상관없이 파이프가 만들어진다.
 - **MariaDB는 `SLAVE MONITOR`가 필요하다.** `REPLICATION CLIENT`·`REPLICATION SLAVE`만으로는 `ERROR 1227 … SLAVE MONITOR privilege`로 실패한다(11.8.9, 10.11.19).
 - **Aurora MySQL 3.14.0과 MariaDB 10.5.28·10.6.23도 검사가 같다**(두 번째 실행, `RUN-2026-11-10.md`). RDS 설정이 없는 직접 운영 MySQL 8.4·MariaDB 11.8은 `binlog_expire_logs_seconds` ≥ 259200(72시간)이 하한이다.
