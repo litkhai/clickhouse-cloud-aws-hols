@@ -26,6 +26,7 @@ These labs are kept, not archived, but most have not been re-run since late 2025
 | [labs/lake/terraform-glue-s3-chc-integration](labs/lake/terraform-glue-s3-chc-integration/) | ClickHouse Cloud with the AWS Glue catalog | 2025-11-17 |
 | [labs/lake/hive-orc-s3-serving](labs/lake/hive-orc-s3-serving/) | Hive-catalog ORC tables on S3 (Glue as the metastore) read and served by ClickHouse Cloud (`s3()`, MergeTree, explode MV, refreshable MV), the same explode and BI queries on EMR Spark, timings and cost | 2026-11-25 |
 | [labs/lake/polaris-iceberg-write](labs/lake/polaris-iceberg-write/) | ClickHouse writes Iceberg tables through an Apache Polaris REST catalog (`DataLakeCatalog`, `INSERT … SELECT`): one KST day per partition, personal data removed on export, re-runs with `ALTER … DELETE`, read back with PyIceberg; local Docker and ClickHouse Cloud + EC2 | 2026-12-16 |
+| [labs/lake/athena-duckdb-clickhouse](labs/lake/athena-duckdb-clickhouse/) | Amazon Athena with the DuckDB engine (preview) and engine v3, Aurora `aurora_analytics` and ClickHouse Cloud (MergeTree, Iceberg in place) on TPC-DS-derived SF100: batch, dashboards at concurrency 1 / 8 / 32, heavy queries together, mixed load, cost and break-even | 2026-12-25 |
 
 ### 🪣 S3 (`labs/s3/`)
 
@@ -121,6 +122,7 @@ ClickHouse Cloud와 연동할 AWS 쪽 인프라를 Terraform으로 구성하는 
 | [labs/lake/terraform-glue-s3-chc-integration](labs/lake/terraform-glue-s3-chc-integration/) | ClickHouse Cloud + AWS Glue 카탈로그 | 2025-11-17 |
 | [labs/lake/hive-orc-s3-serving](labs/lake/hive-orc-s3-serving/) | S3 위 Hive 카탈로그 ORC 테이블(Glue 메타스토어)을 ClickHouse Cloud로 읽고 서빙(`s3()`, MergeTree, explode MV, refreshable MV), 같은 explode·BI 쿼리를 EMR Spark로, 시간과 비용 | 2026-11-25 |
 | [labs/lake/polaris-iceberg-write](labs/lake/polaris-iceberg-write/) | ClickHouse가 Apache Polaris REST 카탈로그를 거쳐 Iceberg 테이블에 쓰기(`DataLakeCatalog`, `INSERT … SELECT`): KST 하루 = 파티션 하나, 내보낼 때 개인정보 삭제, `ALTER … DELETE`로 재실행, PyIceberg로 확인. 로컬 Docker와 ClickHouse Cloud + EC2 | 2026-12-16 |
+| [labs/lake/athena-duckdb-clickhouse](labs/lake/athena-duckdb-clickhouse/) | TPC-DS 파생 SF100에서 Amazon Athena DuckDB 엔진(preview)·엔진 v3, Aurora `aurora_analytics`, ClickHouse Cloud(MergeTree, Iceberg 직접 읽기): 배치, 동시 1·8·32 대시보드, 무거운 질의 동시 실행, 혼합 부하, 비용과 손익분기 | 2026-12-25 |
 
 ### 🪣 S3 (`labs/s3/`)
 
