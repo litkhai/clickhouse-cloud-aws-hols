@@ -98,6 +98,8 @@ export UDF_ROLE_ARN=…        # terraform output udf_role_arn
 ./destroy.sh                 # pipe, UDF, databases, Terraform; delete the test service yourself
 ```
 
+**Changing the refresh SQL:** keep the UDF call in a subquery. Naming its result with `WITH … AS r` in the refreshable view's `SELECT` made the refresh fail (ClickHouse Cloud, 2026-11-04; the error text was not kept).
+
 ## 한국어
 
 애플리케이션이 유저를 PostgreSQL에 두고, 민감한 값을 KMS가 감싼 데이터 키로 AES-256-CBC 암호화한다. 암호화된 값은 대부분 `jsonb` 컬럼 안에 있다. 지금은 DMS → Kinesis → 복호화 Lambda로 옮긴다. 이 실습은 그 체인을 **ClickPipe 하나**로 바꾸고, ClickHouse Cloud 안에서 푼다. 복호화는 **파이프 안이 아니라 파이프 옆에서 도는 refreshable materialized view**가 맡는다.
@@ -189,3 +191,5 @@ export UDF_ROLE_ARN=…        # terraform output udf_role_arn
 ./cdc-changes.sh             # 키를 바꾼 갱신, 삭제, 행마다 키
 ./destroy.sh                 # 파이프, UDF, 데이터베이스, Terraform. 테스트 서비스는 직접 지운다
 ```
+
+**refresh SQL을 고칠 때:** UDF 호출은 서브쿼리 안에 둔다. refreshable view의 `SELECT`에서 `WITH … AS r`로 결과에 별칭을 붙였더니 refresh가 실패했다(ClickHouse Cloud, 2026-11-04. 오류 문구는 남기지 않았다).

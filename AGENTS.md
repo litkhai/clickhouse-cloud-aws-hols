@@ -34,6 +34,7 @@ Differences from the core repository:
 - Provider upgrades (`hashicorp/aws ~> 5.0` today) happen only together with a re-run.
 - Never commit Terraform state or saved plans. The `hygiene` job checks file *content*, because
   a `tfplan` is a zip with the full state inside and slips past name-based ignore rules.
+- **No Cost Explorer, no AWS Budgets.** Keep both out of plans, steps and checklists. Use a cap the owner approved, an estimate (list price × usage, labelled as an estimate) after each stage, a stop to ask near the cap, and deletion when the stage ends. ClickHouse Cloud's Usage Cost API is fine.
 - `allowed_cidr_blocks` is required and rejects `0.0.0.0/0`. Keep it that way.
 
 <!-- harness:core start — khai-harness core@d5f6a9b · context public · 손으로 고치지 마세요 -->
