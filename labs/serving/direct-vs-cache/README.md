@@ -123,6 +123,9 @@ DAX, ElastiCache Serverless, Valkey cluster mode and replicas, PrivateLink to Cl
 single-flight or lock-based refresh, write-time counters in Valkey (`INCR` / `ZINCRBY`) instead of
 aggregation, client-side caches, the cost of the AWS resources.
 
+The original console and CloudWatch captures of the runs (18 files) are kept outside git, in `captures/` on the
+author's machine (gitignored, not masked). The AWS side has been destroyed, so they cannot be retaken.
+
 ### Files
 
 | File | Role |
@@ -214,6 +217,9 @@ AWS CLI, `clickhouse`(클라이언트), Go 1.27 이상, 같은 리전의 ClickHo
 DAX, ElastiCache Serverless, Valkey 클러스터 모드와 레플리카, ClickHouse Cloud PrivateLink,
 single-flight나 잠금 기반 갱신, 집계 대신 Valkey 쓰기 시점 카운터(`INCR` / `ZINCRBY`), 클라이언트 측
 캐시, AWS 리소스 비용.
+
+실행 때 찍은 콘솔·CloudWatch 원본 캡처(파일 18개)는 git 밖, 작성자 장비의 `captures/`에 있습니다(gitignore, 가림 처리
+안 함). AWS 쪽을 지웠으므로 다시 찍을 수 없습니다.
 
 ### 파일
 
